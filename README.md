@@ -8,6 +8,7 @@
 | `Dockerfile` | Image `python:3.13.0-alpine3.20`, copie `sum.py` dans `/app`, conteneur maintenu actif |
 | `test_variables.txt` | Jeux de test : `arg1 arg2 somme_attendue` |
 | `Jenkinsfile` | Pipeline Build → Run → Test → Deploy + post (nettoyage) |
+| `rapport/Rapport_Projet_Final_DevOps_Diaby_Abdoul_Jalil.pdf` | Rapport du projet avec les captures d'écran |
 
 > Remarque : dans le listing du sujet, `sys.exit(1)` n'est pas indenté sous `except ValueError`,
 > ce qui ferait quitter le script à chaque exécution. Il est corrigé ici (placé dans le bloc `except`).
