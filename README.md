@@ -51,13 +51,14 @@ avec les deux nombres, puis le conteneur s'arrête (`--rm` le supprime).
    `docker exec <CONTAINER_ID> python /app/sum.py <arg1> <arg2>`, puis comparaison avec la somme attendue
    (`echo` si réussi, `error` sinon).
 5. **post / always** : `docker stop` puis `docker rm` du conteneur, quel que soit le résultat.
-6. **Deploy** : `docker login`, `docker tag sum-python-app <user>/sum-python-app:latest`, `docker push`.
+6. **Deploy** : `docker login`, `docker tag sum-python-app dajbinary/sum-python-app:latest`, `docker push`.
+   Jenkins tourne sous l'utilisateur Windows : `docker login` réutilise la session DockerHub de Docker Desktop,
+   aucun mot de passe n'est stocké dans Jenkins.
 
 ### Mise en place dans Jenkins (Windows)
 
-1. Pousser ce dossier sur un dépôt Git (GitHub).
-2. Jenkins → *Manage Jenkins* → *Credentials* → ajouter un identifiant **Username with password**
-   avec l'ID `dockerhub-credentials` (utilisateur DockerHub + token d'accès DockerHub).
+1. Dépôt : https://github.com/DAJBINARY/projet-final-docker-jenkins
+2. Lancer Jenkins (Java 17/21) : `java -DJENKINS_HOME=... -jar jenkins.war --httpPort=8081`, installer les plugins suggérés.
 3. *New Item* → **Pipeline** → *Pipeline script from SCM* → Git → URL du dépôt → Script Path `Jenkinsfile`.
 4. *Build Now*. Docker Desktop doit tourner et être accessible par l'utilisateur qui exécute Jenkins.
 

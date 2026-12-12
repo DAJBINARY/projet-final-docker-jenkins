@@ -8,7 +8,7 @@ pipeline {
         DIR_PATH       = "${WORKSPACE}"                        // répertoire contenant le Dockerfile
         TEST_FILE_PATH = "${WORKSPACE}\\test_variables.txt"    // fichier des valeurs de test
         IMAGE_NAME     = 'sum-python-app'
-        DOCKERHUB_CREDENTIALS_ID = 'dockerhub-credentials'     // credentials Jenkins (Username/Password)
+        DOCKERHUB_USER = 'dajbinary'                           // compte DockerHub
     }
 
     stages {
@@ -61,13 +61,10 @@ pipeline {
         // Étape 6 : publication sur DockerHub
         stage('Deploy') {
             steps {
-                withCredentials([usernamePassword(credentialsId: DOCKERHUB_CREDENTIALS_ID,
-                                                  usernameVariable: 'DOCKER_USER',
-                                                  passwordVariable: 'DOCKER_PASS')]) {
-                    bat 'echo %DOCKER_PASS%| docker login -u %DOCKER_USER% --password-stdin'
-                    bat "docker tag ${IMAGE_NAME} %DOCKER_USER%/${IMAGE_NAME}:latest"
-                    bat "docker push %DOCKER_USER%/${IMAGE_NAME}:latest"
-                }
+                // Jenkins tourne avec l'utilisateur Windows : docker login réutilise la session Docker Desktop
+                bat 'docker login'
+                bat "docker tag ${IMAGE_NAME} ${DOCKERHUB_USER}/${IMAGE_NAME}:latest"
+                bat "docker push ${DOCKERHUB_USER}/${IMAGE_NAME}:latest"
             }
         }
     }
@@ -81,7 +78,6 @@ pipeline {
                     bat "docker rm ${CONTAINER_ID}"
                 }
             }
-            bat 'docker logout'
         }
     }
 }
